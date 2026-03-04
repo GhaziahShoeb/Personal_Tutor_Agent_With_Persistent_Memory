@@ -1,0 +1,92 @@
+{
+  "langgraph_api_version": "1.0",
+  "graph": {
+    "nodes": [
+      {
+        "id": "agent",
+        "type": "task",
+        "runnable": "agents.agent_node"
+      },
+      {
+        "id": "profile_manager",
+        "type": "task",
+        "runnable": "agents.update_profile_node"
+      },
+      {
+        "id": "tools",
+        "type": "task",
+        "runnable": "agents.tools_node"
+      },
+      {
+        "id": "prompt_updater",
+        "type": "task",
+        "runnable": "agents.prompt_update_node"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent"
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "condition": "has_tool_calls"
+      },
+      {
+        "source": "agent",
+        "target": "profile_manager",
+        "condition": "should_update_profile"
+      },
+      {
+        "source": "agent",
+        "target": "prompt_updater",
+        "condition": "should_optimize_prompt"
+      },
+      {
+        "source": "agent",
+        "target": "__end__"
+      },
+      {
+        "source": "tools",
+        "target": "agent"
+      },
+      {
+        "source": "profile_manager",
+        "target": "agent"
+      },
+      {
+        "source": "prompt_updater",
+        "target": "agent"
+      }
+    ]
+  },
+  "checkpointer": {
+    "type": "mongodb",
+    "checkpoint_collection": "Checkpointer"
+  },
+  "state": {
+    "type": "MessagesState",
+    "fields": {
+      "messages": {
+        "type": "list",
+        "item_type": "Message"
+      },
+      "system_instructions": {
+        "type": "string"
+      },
+      "user_instructions": {
+        "type": "string"
+      },
+      "user_profile": {
+        "type": "object"
+      },
+      "prompt_updated": {
+        "type": "boolean"
+      },
+      "profile_updated": {
+        "type": "boolean"
+      }
+    }
+  }
+}
