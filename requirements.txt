@@ -65,3 +65,70 @@ tenacity>=8.2.0
 # Note: Update periodically for security patches
 # Run: pip list --outdated
 # ================================================
+# ================================================
+# LangGraph AI Tutor Agent - Requirements
+# ================================================
+# Python 3.10+
+# Install with: pip install -r requirements.txt
+# ================================================
+
+# Core LLM & Agent Framework
+langchain>=0.1.0
+langchain-openai>=0.1.0
+langgraph>=0.0.1
+langmem>=0.1.0
+
+# OpenAI Integration
+openai>=1.0.0
+
+# Data Validation & Typing
+pydantic>=2.0.0
+typing-extensions>=4.8.0
+
+# Database & Storage
+pymongo>=4.5.0
+
+# External APIs & Tools
+langchain-tavily>=0.1.0
+
+# Environment Configuration
+python-dotenv>=1.0.0
+
+# ================================================
+# Optional Dependencies (Development & Testing)
+# ================================================
+
+# Jupyter/Notebook Support
+ipython>=8.0.0
+jupyter>=1.0.0
+notebook>=7.0.0
+
+# Code Quality
+black>=23.0.0
+flake8>=6.0.0
+isort>=5.12.0
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.0.0
+
+# Type Checking
+mypy>=1.0.0
+types-pymongo>=4.5.0
+
+# Performance Monitoring
+langsmith>=0.1.0  # Optional: For LangSmith tracing
+
+# Logging
+loguru>=0.7.0
+
+# API Rate Limiting
+tenacity>=8.2.0
+
+# ================================================
+# Pin versions for production stability
+# ================================================
+# Note: Update periodically for security patches
+# Run: pip list --outdated
+# ================================================
